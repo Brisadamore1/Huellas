@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Huellas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair Display:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm navbar-tall" style="font-family: 'Playfair Display', sans-serif;">
+            <div class="container-fluid px-4">
+                <div class="d-flex align-items-center">
+                    <div class="dropdown">
+                        <button class="btn p-0 border-0 bg-transparent" type="button" id="menuDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="box-shadow:none;">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="menuDropdown">
+                            <li><a class="dropdown-item" href="#">INICIO</a></li>
+                            <li><a class="dropdown-item" href="#">ADOPCIONES</a></li>
+                            <li><a class="dropdown-item" href="#">PERDIDOS</a></li>
+                            <li><a class="dropdown-item" href="#">¿CÓMO ADOPTAR?</a></li>
+                        </ul>
+                    </div>
+                    <a class="navbar-brand d-flex align-items-center ms-3" href="#">
+                        <img src="HuellasLogo.png" alt="Logo" class="me-2 logo-grande">
+                        <span class="fw-semibold texto-huellas-grande">HUELLAS</span>
+                    </a>
+                </div>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#iniciarSesionModal">Iniciar sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#registrarseModal">Registrarse</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mt-5">
+        <button class="btn btn-primary" 
+            data-bs-toggle="modal" 
+            data-bs-target="#agregarEditarModal">
+            Agregar Mascota
+        </button>
+    </div>
+
+    <main class="container mt-5 pt-4" id="contenedorMascotas">
+        <!-- Contenido de la página -->
+    </main>
+
+    <!-- Modal agregar/editar mascotas -->
+    <div class="modal fade" id="agregarEditarModal" tabindex="-1" aria-labelledby="modalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalLabel">Agregar/Editar Mascota</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="agregarEditarForm" onsubmit="return false;">
+                        <input type="hidden" id="txtId">
+
+                        <label for="txtNombre" class="form-label">Nombre:</label>
+                        <input type="text" id="txtNombre" class="form-control mb-3" required>
+
+                        <label for="txtEspecie" class="form-label">Especie:</label>
+                        <select id="txtEspecie" class="form-select mb-3" required>
+                            <option value="">Selecciona una especie</option>
+                            <option value="Perro">Perro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="otro">Otro</option>
+                        </select>
+
+                        <label for="txtSexo" class="form-label">Sexo:</label>
+                        <select id="txtSexo" class="form-select mb-3" required>
+                            <option value="">Selecciona sexo</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Hembra">Hembra</option>
+                        </select>
+
+                        <label for="txtDescripcion" class="form-label">Descripción:</label>
+                        <textarea id="txtDescripcion" class="form-control mb-3" rows="3"></textarea>
+
+                        <label for="txtEdad" class="form-label">Edad:</label>
+                        <input type="text" id="txtEdad" class="form-control mb-3" placeholder="ej: 2 años">
+
+                        <label for="txtTamanio" class="form-label">Tamaño:</label>
+                        <select id="txtTamanio" class="form-select mb-3">
+                            <option value="">Selecciona tamaño</option>
+                            <option value="Pequeño">Pequeño</option>
+                            <option value="Mediano">Mediano</option>
+                            <option value="Grande">Grande</option>
+                        </select>
+
+                        <label for="txtPortadaUrl" class="form-label">URL de la foto:</label>
+                        <input type="text" id="txtPortadaUrl" class="form-control mb-3" placeholder="https://...">
+
+                        <label for="chkAdoptado" class="form-label">
+                            <input type="checkbox" id="chkAdoptado" class="form-check-input">
+                            Adoptado
+                        </label>
+
+                        <label for="chkUrgente" class="form-label">
+                            <input type="checkbox" id="chkUrgente" class="form-check-input">
+                            Urgente
+                        </label>
+
+                        <div class="mt-4">
+                            <input type="submit" value="Guardar" class="btn btn-primary w-100" onclick="appmascotas.guardarMascota();">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+        <!-- Modal iniciar sesion-->
+<div class="modal fade" id="iniciarSesionModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Iniciar Sesión</h1>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <form id="iniciarSesionForm">
+            <label for="txtEmailSesion" class="form-label">Ingrese email:</label>
+            <input type="text" id="txtEmailSesion" class="form-control mb-3" required>
+
+            <label for="txtPasswordSesion" class="form-label">Ingrese password:</label>
+            <input type="password" id="txtPasswordSesion" class="form-control" required>
+            <input type="submit" value="Enviar"
+            class="form-control btn btn-primary mt-3">
+                </form>
+        </div>
+        
+        </div>
+    </div>
+    </div>
+
+<!-- Modal Registrarse-->
+<div class="modal fade" id="registrarseModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Crear cuenta</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    </div>
+    <div class="modal-body">
+        <form id="registroForm">
+            <label for="txtEmailRegistro" class="form-label">Ingrese email:</label>
+            <input type="text" id="txtEmailRegistro" class="form-control mb-3" required>
+
+            <label for="txtPasswordRegistro" class="form-label">Ingrese password:</label>
+            <input type="password" id="txtPasswordRegistro" class="form-control" required>
+            <input type="submit" value="Registrarse"
+            class="form-control btn btn-primary mt-3">
+        </form>
+    </div>
+
+    </div>
+    </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>

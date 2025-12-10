@@ -1,0 +1,60 @@
+body {
+    font-family: 'Playfair Display', Arial, sans-serif;
+    padding-top: 1rem;
+}
+
+.navbar, .navbar * {
+    font-family: 'Playfair Display', Arial, sans-serif;
+}
+
+.navbar {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+/* Navbar más alto */
+.navbar-tall {
+    padding-top: 0rem;
+    padding-bottom: 0.7rem;
+    min-height: 72px; /* ocupa un poco más de lugar */
+}
+
+.navbar-brand,
+.nav-link,
+.dropdown-toggle {
+    color: #594131 !important; /* marrón claro */
+    font-weight: 700 !important;
+    font-family: 'Playfair Display', Arial, sans-serif;
+}
+
+.navbar-brand img {
+    height: 56px !important; /* logo un poco más grande para un header más alto */
+    width: auto;
+    margin-right: 8px;
+}
+
+/* Estilos para las cards */
+.card {
+    border-radius: 10px;
+}
+.card-img-top {
+    height: 180px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+.card .badge {
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.texto-huellas-grande {
+    font-size: 2rem !important;
+    letter-spacing: 2px;
+}
+
+.navbar-brand .texto-huellas-grande {
+    font-family: 'Oswald', Arial, sans-serif !important;
+    font-size: 2.5rem !important;
+    letter-spacing: 2px;
+}
