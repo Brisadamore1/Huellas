@@ -2,6 +2,7 @@ import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.1.0/fi
 import { auth } from "./firebase.js";
 import "./formRegistro.js";
 import "./formIniciarSesion.js";
+import "./app.js";
 
 onAuthStateChanged(auth, async (user)=>{
     if (user) {

@@ -1,10 +1,10 @@
 body {
-    font-family: 'Playfair Display', Arial, sans-serif;
+    font-family: 'Open Sans', Arial, sans-serif;
     padding-top: 1rem;
 }
 
 .navbar, .navbar * {
-    font-family: 'Playfair Display', Arial, sans-serif;
+    font-family: 'Open Sans', Arial, sans-serif;
 }
 
 .navbar {
@@ -24,7 +24,7 @@ body {
 .dropdown-toggle {
     color: #594131 !important; /* marrón claro */
     font-weight: 700 !important;
-    font-family: 'Playfair Display', Arial, sans-serif;
+    font-family: 'Open Sans', Arial, sans-serif;
 }
 
 .navbar-brand img {
@@ -57,4 +57,130 @@ body {
     font-family: 'Oswald', Arial, sans-serif !important;
     font-size: 2.5rem !important;
     letter-spacing: 2px;
+}
+
+.btn-custom-rosa {
+    background-color: var(--rosa-btn, #e7c9a9) !important;
+    color: #6d4c2b !important;
+    border-radius: 1.5rem !important;
+    border: none !important;
+    transition: background 0.2s;
+}
+.btn-custom-rosa:hover, .btn-custom-rosa:focus {
+    background-color: var(--rosa-btn-hover, #e7c9a9) !important;
+    color: #6d4c2b !important;
+}
+
+main#contenedorMascotas {
+    margin-top: 0.5rem !important;
+    padding-top: 0.5rem !important;
+}
+.titulo-adopcion {
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem !important;
+    font-family: 'Oswald', Arial, sans-serif !important;
+    color: #594131 !important;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+.adopcion-header {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.sexo-badge {
+    background: #e7c9a9;
+    color: #6d4c2b;
+    border-radius: 2rem;
+    padding: 0.3em 1.2em;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    z-index: 2;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-conocer-mas {
+    background: #e7c9a9;
+    color: #6d4c2b;
+    border-radius: 1.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border: none;
+    margin-top: 0.5rem;
+    margin-bottom: 0.2rem;
+    transition: background 0.2s;
+}
+.btn-conocer-mas:hover, .btn-conocer-mas:focus {
+    background: #d1b08a;
+    color: #6d4c2b;
+}
+.nombre-mascota {
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-family: 'Open Sans', Arial, sans-serif;
+    margin-bottom: 0;
+}
+/* Botón Iniciar sesión */
+.boton-sesion {
+    padding: 7px 13px;
+    border-radius: 12px;
+    background: #6E4624;
+    color: #fff;
+    font-size: 1.15rem;
+    font-family: inherit;
+    cursor: pointer;
+    margin: 0 2px;
+    border: none;
+    outline: none;
+}
+
+/* Botón Registrarse */
+.boton-registro {
+    padding: 7px 13px;
+    border-radius: 12px;
+    background: #BDA68C;
+    color: #fff;
+    font-size: 1.15rem;
+    font-family: inherit;
+    cursor: pointer;
+    margin: 0 6px;
+    border: none;
+    outline: none;
+}
+
+/* Solo el ícono de editar (lápiz) en gris oscuro */
+i.bi-pencil-square {
+    color: #444 !important;
+    transition: color 0.2s;
+}
+a[title="Editar"]:hover i.bi-pencil-square {
+    color: #222 !important;
+}
+/* Posiciona el badge de sexo arriba a la derecha en la card */
+.top-right {
+    top: 12px;
+    right: 12px;
+    position: absolute;
+}
+
+/* Botón agregar mascota con borde redondeado */
+.btn-agregar-mascota {
+    padding: 7px 13px;
+    border-radius: 12px !important;
+    background: #113057;
+    color: #fff;
+    font-size: 1.15rem;
+    margin: 0 6px;
+    display: inline-flex; /* Usar inline-flex para alinear el ícono y el texto */
+    align-items: center;
+    gap: 7px;
+    border: none;
+    outline: none;
+}
+.btn-agregar-mascota .icono-mas {
+    font-weight: bold; /* Negrita para el símbolo + */
+    display: inline-block; /* Asegura que el span se comporte como un elemento en línea */
+    margin-right: 4px; /* Espacio entre el + y el texto */
 }
