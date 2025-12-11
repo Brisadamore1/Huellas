@@ -1,8 +1,280 @@
+/* Cuando el sidebar está abierto, desplazar el footer a la derecha igual que el contenido */
+/* Eliminar desplazamiento y posición fija del footer. El footer debe estar al final del contenido, no fijo. */
+/* Footer Huellas centrado y estilizado */
+.footer-huellas {
+    background: #f3ebdd;
+    color: #594131;
+    font-family: 'Open Sans', Arial, sans-serif;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    text-align: center;
+    padding: 0.75rem 0;
+}
+/* Botón enviar en formularios igual al btn-agregar-mascota */
+.btn-enviar-form {
+    padding: 7px 13px;
+    border-radius: 12px !important;
+    background: #113057;
+    color: #fff;
+    font-size: 1.15rem;
+    margin-top: 1.2rem;
+    margin-right: 0;
+    margin-left: 0;
+    margin-bottom: 0;
+        font-family: 'Open Sans', Arial, sans-serif !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    outline: none;
+    width: 100%;
+    justify-content: center;
+    transition: background 0.2s;
+}
+.btn-enviar-form:hover, .btn-enviar-form:focus {
+    background: #0d2540;
+    color: #fff;
+}
+/* Formularios de login y registro: ancho reducido en modales */
+.modal-dialog {
+    max-width: 540px;
+    width: 98%;
+}
+.sidebar-img-icon {
+    width: 1.25em;
+    height: 1.25em;
+    object-fit: contain;
+    filter: grayscale(1) brightness(0.6);
+    opacity: 0.85;
+    margin-right: 0;
+    display: inline-block;
+    vertical-align: middle;
+    transition: filter 0.2s, opacity 0.2s;
+    color: #bca08c;
+}
+.sidebar-link.active .sidebar-img-icon {
+    filter: none;
+    opacity: 1;
+    color: #b48a78;
+}
+body.sidebar-open .navbar {
+        margin-left: 250px !important;
+        transition: margin-left 0.3s cubic-bezier(.4,0,.2,1);
+}
+@media (max-width: 991px) {
+    body.sidebar-open .navbar {
+        margin-left: 0 !important;
+    }
+}
+/* Adaptar el contenido principal cuando el sidebar está abierto */
+body.sidebar-open #contenedorMascotas {
+        margin-left: 250px !important;
+        padding-right: 1.5rem !important;
+        transition: margin-left 0.3s cubic-bezier(.4,0,.2,1);
+}
+@media (max-width: 991px) {
+    body.sidebar-open #contenedorMascotas {
+        margin-left: 0 !important;
+    }
+}
+/* Sidebar izquierdo para filtros */
+.sidebar-mascotas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    background: linear-gradient(to bottom, #f9f5ed 0%, #f3ebdd 100%);
+    color: #6d4c2b;
+    z-index: 1050;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+    box-shadow: 2px 0 12px rgba(0,0,0,0.12);
+    display: flex;
+    flex-direction: column;
+}
+.sidebar-mascotas.open {
+    transform: translateX(0);
+}
+/* Encabezado del sidebar */
+.sidebar-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: relative;
+    padding: 1.2rem 1.5rem 0.5rem 1.5rem;
+    border-bottom: 1px solid #eee;
+    background: #f3ebdd !important;
+    z-index: 2;
+}
+/* Título grande en el sidebar */
+.sidebar-titulo-filtros {
+    font-size: 1.30rem;
+    color: #594131;
+    font-weight: 900;
+    font-family: 'Oswald', Arial, sans-serif !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    letter-spacing: 2px;
+}
+/* Título pequeño en el sidebar */
+.sidebar-title-small {
+    font-size: 0.87rem;
+    font-weight: 500;
+    color: #a08a7a;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+}
+.btn-close-sidebar {
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: #b48a78;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    z-index: 3;
+}
+.sidebar-list {
+    list-style: none;
+    padding: 0 1.5rem;
+    margin: 1.1rem 0 0 0;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: none;
+    border: none;
+    font-size: 1.15rem;
+    color: #a08a7a;
+    padding: 0.73rem 0 0.73rem 0;
+    margin-bottom: 0.1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    border-radius: 8px;
+    font-weight: 500;
+}
+.sidebar-link .sidebar-icon {
+    font-size: 1.18rem;
+    margin-right: 0.7rem;
+    color: #bca08c;
+    display: flex;
+    align-items: center;
+}
+/* Botón activo en el menú lateral */
+.sidebar-link.active {
+    background: #f3ebe2;
+    color: #b48a78;
+    font-weight: 600;
+    box-shadow: none;
+}
+.sidebar-link.active .sidebar-icon {
+    color: #b48a78;
+}
+.sidebar-footer {
+    padding: 1.2rem 1.5rem 1.2rem 1.5rem;
+    border-bottom: 1px solid #eee; /* Línea separadora */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.sidebar-footer-bottom {
+    background: #f3ebdd !important;
+    margin-top: auto;
+    width: 100%;
+    position: relative;
+    bottom: 0;
+    left: 0;
+}
+/* Frase "Salvando vidas, una patita a la vez" con ícono de pata en el sidebar */
+.sidebar-frase {
+    font-size: 0.69rem;
+    color: #594131;
+    font-weight: 500;
+    display: flex; /* Usar flexbox para alinear ícono y texto */
+    align-items: center;
+    justify-content: center;
+}
+/* Ícono de la pata en la frase del sidebar */
+.sidebar-frase i {
+    font-size: 1.35rem;
+    padding: 0 8px 0 0;
+    border-radius: 12px !important;
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    outline: none;
+}
+/* Overlay transparente cuando el sidebar está abierto */
+.sidebar-overlay {
+    display: none;
+}
+.sidebar-overlay.active {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 250px;
+    width: calc(100vw - 250px);
+    height: 100vh;
+    background: transparent;
+    z-index: 1049;
+    pointer-events: none;
+}
+.sidebar-header {
+    position: relative;
+    z-index: 2;
+}
+/* Badge de estado (Adoptado/Urgente) en cards */
+.estado-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 3;
+    padding: 0.35em 1.2em;
+    border-radius: 1.2em;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+    letter-spacing: 1px;
+    display: inline-block;
+    text-align: center;
+}
+/* Colores de los badges en cards */
+.badge-adoptado {
+    font-family: 'Open Sans', Arial, sans-serif !important;
+    background: #1F7A34;
+}
+.badge-urgente {
+    font-family: 'Open Sans', Arial, sans-serif !important;
+    background: #e53935;
+}
 body {
     font-family: 'Open Sans', Arial, sans-serif;
-    padding-top: 1rem;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    width: 100vw;
+    max-width: 100vw;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
-
 .navbar, .navbar * {
     font-family: 'Open Sans', Arial, sans-serif;
 }
@@ -19,6 +291,7 @@ body {
     min-height: 72px; /* ocupa un poco más de lugar */
 }
 
+/* Estilos para los textos del navbar */
 .navbar-brand,
 .nav-link,
 .dropdown-toggle {
@@ -26,7 +299,7 @@ body {
     font-weight: 700 !important;
     font-family: 'Open Sans', Arial, sans-serif;
 }
-
+/* Logo en el navbar */
 .navbar-brand img {
     height: 56px !important; /* logo un poco más grande para un header más alto */
     width: auto;
@@ -36,6 +309,9 @@ body {
 /* Estilos para las cards */
 .card {
     border-radius: 10px;
+    margin: 0;
+    min-height: 0 !important;
+    height: auto !important;
 }
 .card-img-top {
     height: 180px;
@@ -58,7 +334,7 @@ body {
     font-size: 2.5rem !important;
     letter-spacing: 2px;
 }
-
+/* Botón personalizado rosa que dice "Registrarse" */
 .btn-custom-rosa {
     background-color: var(--rosa-btn, #e7c9a9) !important;
     color: #6d4c2b !important;
@@ -74,6 +350,8 @@ body {
 main#contenedorMascotas {
     margin-top: 0.5rem !important;
     padding-top: 0.5rem !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
 }
 .titulo-adopcion {
     margin-top: 0.5rem;
@@ -129,11 +407,12 @@ main#contenedorMascotas {
     background: #6E4624;
     color: #fff;
     font-size: 1.15rem;
-    font-family: inherit;
+    font-family: 'Open Sans', Arial, sans-serif !important;
     cursor: pointer;
     margin: 0 2px;
-    border: none;
+    border: none !important;
     outline: none;
+    text-decoration: none !important;
 }
 
 /* Botón Registrarse */
@@ -143,7 +422,7 @@ main#contenedorMascotas {
     background: #BDA68C;
     color: #fff;
     font-size: 1.15rem;
-    font-family: inherit;
+    font-family: 'Open Sans', Arial, sans-serif !important;
     cursor: pointer;
     margin: 0 6px;
     border: none;
@@ -167,6 +446,7 @@ a[title="Editar"]:hover i.bi-pencil-square {
 
 /* Botón agregar mascota con borde redondeado */
 .btn-agregar-mascota {
+    font-family: 'Open Sans', Arial, sans-serif !important;
     padding: 7px 13px;
     border-radius: 12px !important;
     background: #113057;
@@ -183,4 +463,39 @@ a[title="Editar"]:hover i.bi-pencil-square {
     font-weight: bold; /* Negrita para el símbolo + */
     display: inline-block; /* Asegura que el span se comporte como un elemento en línea */
     margin-right: 4px; /* Espacio entre el + y el texto */
+}
+
+/* Checkbox personalizado: color verde al marcar */
+.checkbox-gris.form-check-input:checked {
+    background-color: #1F7A34 !important;
+    border-color: #1F7A34 !important;
+}
+/* Checkboxes más grises para mejor visibilidad en el modal de mascotas */
+.checkbox-gris.form-check-input {
+    background-color: #e0e0e0;
+    border-color: #b0b0b0;
+}
+.checkbox-gris.form-check-input:checked {
+    background-color: #b0b0b0;
+    border-color: #888;
+}
+/* Checkbox urgente marcado: rojo intenso y márgenes */
+/* Switch urgente: color rojo pero sin mover el control */
+#chkUrgente:checked.checkbox-gris {
+    background-color: #e53935 !important;
+    border-color: #e53935 !important;
+}
+/* Descripción sin fondo y alineada como los demás campos */
+.descripcion-mascota {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    display: none;
+    margin-bottom: 0.5rem;
+}
+.descripcion-mascota p {
+    margin-bottom: 0;
+    font-size: 1rem;
+    color: #594131;
 }
